@@ -179,3 +179,27 @@ Secció independent per fer el seguiment de la rotació de vehicles del grup de 
 - `src/pages/ExcursionsPage.jsx` + `ExcursionsPage.css`
 - Tema fosc (base `#0f172a`, accent taronja `#f97316`, font Georgia)
 - Responsive: grid adaptatiu, tabs amb scroll horitzontal en mòbil
+
+---
+
+## 11. Blog-personal (`/blog-personal`)
+
+Blog personal de sortides (senderisme, passeig, BTT), separat del blog d'articles (`/blog`).
+
+### Rutes
+- `/blog-personal` — llista pública amb filtres (activitat, zona, any) i dues seccions: "A l'Empordà" i "Més enllà de l'Empordà"
+- `/blog-personal/:slug` — fitxa d'una sortida: dades, mapa de Wikiloc incrustat (`WikilocEmbed.jsx`), galeria de fotos i crònica (editor Tiptap, reutilitza `ArticleEditor`)
+- `/admin/blog-personal` — gestió (creació/edició/publicació/fotos), **restringit a l'admin** (no a qualsevol usuari autenticat)
+
+### Seguretat
+- Escriptura (BD i Storage) restringida a un únic UID admin, via `public.is_admin()` (migració 017) — veure `documentation/database.md`
+- `AuthContext.isAdmin` (basat en `ADMIN_UID`) gateja `/admin/blog-personal` i també `/admin/blog` (es va tancar el mateix forat al blog d'articles existent)
+
+### SEO / compartir
+`netlify/edge-functions/outing-meta.js` (registrat a `netlify.toml` per a `/blog-personal/*`) injecta `<title>`/`<meta>` (Open Graph + Twitter Card) a cada fitxa de sortida consultant Supabase en cada petició — així un enllaç compartit a WhatsApp/Facebook mostra sempre el títol i la foto reals, i Google pot indexar-ho, sense dependre d'un rebuild. Necessita `SUPABASE_URL`/`SUPABASE_ANON_KEY` com a variables d'entorn de Netlify (separades de les `VITE_...`, encara que puguin tenir el mateix valor).
+
+### Infraestructura
+- Taules Supabase: `outings`, `outing_photos` (migració 017)
+- `src/lib/outingsStorage.js` (CRUD, reutilitza `slugify`/`uploadBlogImage` de `blogStorage.js`)
+- Fotos al bucket `blog` existent (reutilitzat, sense prefix dedicat)
+- Component `src/components/outings/WikilocEmbed.jsx` — **pendent de verificar** el format exacte de l'iframe d'incrustació de Wikiloc (es fa servir `embedv2.do?id=`, no confirmat contra la pàgina d'ajuda oficial; sempre mostra també un enllaç "Veure a Wikiloc" com a alternativa)

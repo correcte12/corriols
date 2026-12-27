@@ -43,7 +43,7 @@ const EMPTY_CATEGORY = {
 }
 
 export default function BlogAdminPage() {
-  const { user, loading: authLoading } = useAuth()
+  const { user, loading: authLoading, isAdmin } = useAuth()
 
   const [articles, setArticles] = useState([])
   const [categories, setCategories] = useState([])
@@ -82,14 +82,14 @@ export default function BlogAdminPage() {
   }
 
   useEffect(() => {
-    if (user) {
+    if (isAdmin) {
       loadArticles()
       loadCategories()
     }
-  }, [user])
+  }, [isAdmin])
 
   if (authLoading) return null
-  if (!user) return <Navigate to="/login" replace />
+  if (!isAdmin) return <Navigate to="/login" replace />
 
   const flashSuccess = (msg) => {
     setSuccess(msg)

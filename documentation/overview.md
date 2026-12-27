@@ -86,6 +86,9 @@ documentation/               # Aquesta carpeta
 | `/perfil` | ProfilePage — perfil + mapa de traçes |
 | `/admin` | AdminPage |
 | `/login` | LoginPage |
+| `/blog-personal` | BlogPersonalPage — llista de sortides personals |
+| `/blog-personal/:slug` | OutingPage — fitxa d'una sortida |
+| `/admin/blog-personal` | BlogPersonalAdminPage — gestió (només admin) |
 
 ---
 

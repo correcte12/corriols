@@ -15,6 +15,9 @@ import GpxEditPage from './pages/GpxEditPage'
 import BlogPage from './pages/BlogPage'
 import ArticlePage from './pages/ArticlePage'
 import BlogAdminPage from './pages/BlogAdminPage'
+import BlogPersonalPage from './pages/BlogPersonalPage'
+import OutingPage from './pages/OutingPage'
+import BlogPersonalAdminPage from './pages/BlogPersonalAdminPage'
 import { GpxSessionProvider } from './hooks/useGpxSession.jsx'
 
 export default function App() {
@@ -39,6 +42,9 @@ export default function App() {
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:slug" element={<ArticlePage />} />
             <Route path="/admin/blog" element={<BlogAdminPage />} />
+            <Route path="/blog-personal" element={<BlogPersonalPage />} />
+            <Route path="/blog-personal/:slug" element={<OutingPage />} />
+            <Route path="/admin/blog-personal" element={<BlogPersonalAdminPage />} />
           </Routes>
         </Layout>
         </GpxSessionProvider>

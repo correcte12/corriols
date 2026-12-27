@@ -87,6 +87,39 @@ Cada ítem completat per un usuari. Unique `(user_id, challenge_item_id)`.
 
 ---
 
+### `outings` (Blog-personal)
+Sortides personals de 2027 (senderisme, passeig, BTT). Escriptura restringida a l'admin via `public.is_admin()` (migració 017).
+
+| Columna | Tipus | Notes |
+|---|---|---|
+| `id` | uuid PK | |
+| `title` | text | |
+| `slug` | text unique | |
+| `outing_date` | date | |
+| `activity` | text | senderisme \| passeig \| btt |
+| `distance_km` | numeric(6,2) | |
+| `elevation_gain` | integer | |
+| `zone` | text | |
+| `beyond_emporda` | boolean | Secció "Més enllà de l'Empordà" |
+| `wikiloc_url` | text | |
+| `body` | text | Crònica en HTML (DOMPurify en mostrar-se) |
+| `cover_url` | text | |
+| `published` | boolean | |
+| `published_at` | timestamptz | |
+
+### `outing_photos`
+Galeria de fotos d'una sortida (bucket `blog` reutilitzat).
+
+| Columna | Tipus | Notes |
+|---|---|---|
+| `id` | uuid PK | |
+| `outing_id` | uuid | → `outings.id` |
+| `url` | text | |
+| `path` | text | Ruta al bucket `blog`, per poder esborrar-la |
+| `item_order` | integer | |
+
+---
+
 ### `grup_excursions`
 Sortides del grup de dijous. Gestió de rotació de vehicles.
 
@@ -159,6 +192,9 @@ Afegeix `hayOtroConductor`, `pasajerosPorOtroConductor` i els tres camps `subtot
 Afegeix `email text` a `profiles`. Actualitza el trigger `handle_new_user` per guardar l'email en el registre.
 Fa backfill dels usuaris existents des de `auth.users`.
 `AuthContext.ensureProfile` també passa l'email en cada login.
+
+### 017 — Taula `outings`/`outing_photos` (Blog-personal) + tancament de RLS del blog
+Crea `outings` i `outing_photos` amb RLS restringida a un únic admin via la funció `public.is_admin()` (compara `auth.uid()` amb un UID fix). Aprofita per tancar un forat de seguretat preexistent: les polítiques d'`articles`, `blog_categories` i `storage.objects` del bucket `blog` (aquestes últimes creades manualment al Dashboard: "blog upload/update/delete (auth)") permetien escriure a qualsevol usuari `authenticated` (el registre és públic des de `/login`); ara només hi pot escriure l'admin. La lectura pública ("blog read (public)") no es toca.
 
 ---
 

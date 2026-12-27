@@ -36,6 +36,7 @@ export default function Layout({ children }) {
           <Link to="/galeria">Galeria</Link>
           <Link to="/excursions">Excursions</Link>
           <Link to="/blog">Blog</Link>
+          <Link to="/blog-personal">Blog-personal</Link>
           {user && <Link to="/perfil">El meu perfil</Link>}
           {user && <Link to="/gpx">Eines GPX</Link>}
           {user && <Link to="/admin">Admin</Link>}
@@ -68,6 +69,7 @@ export default function Layout({ children }) {
           <Link to="/galeria">Galeria</Link>
           <Link to="/excursions">Excursions</Link>
           <Link to="/blog">Blog</Link>
+          <Link to="/blog-personal">Blog-personal</Link>
           {user && <Link to="/perfil">El meu perfil</Link>}
           {user && <Link to="/gpx">Eines GPX</Link>}
           {user && <Link to="/admin">Admin</Link>}

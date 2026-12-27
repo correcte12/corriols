@@ -3,6 +3,10 @@ import { supabase } from '../lib/supabase'
 
 const AuthContext = createContext(null)
 
+// Únic usuari autoritzat a escriure al Blog-personal i al blog d'articles.
+// Ha de coincidir amb l'UID comprovat a public.is_admin() (migració 017).
+export const ADMIN_UID = 'fe3c1ff7-a818-4df3-bc51-f7e1810a7f55'
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -38,8 +42,10 @@ export function AuthProvider({ children }) {
 
   const signOut = () => supabase.auth.signOut()
 
+  const isAdmin = user?.id === ADMIN_UID
+
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut, isAdmin }}>
       {children}
     </AuthContext.Provider>
   )
