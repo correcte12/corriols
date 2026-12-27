@@ -196,10 +196,11 @@ Blog personal de sortides (senderisme, passeig, BTT), separat del blog d'article
 - `AuthContext.isAdmin` (basat en `ADMIN_UID`) gateja `/admin/blog-personal` i també `/admin/blog` (es va tancar el mateix forat al blog d'articles existent)
 
 ### SEO / compartir
-`netlify/edge-functions/outing-meta.js` (registrat a `netlify.toml` per a `/blog-personal/*`) injecta `<title>`/`<meta>` (Open Graph + Twitter Card) a cada fitxa de sortida consultant Supabase en cada petició — així un enllaç compartit a WhatsApp/Facebook mostra sempre el títol i la foto reals, i Google pot indexar-ho, sense dependre d'un rebuild. Necessita `SUPABASE_URL`/`SUPABASE_ANON_KEY` com a variables d'entorn de Netlify (separades de les `VITE_...`, encara que puguin tenir el mateix valor).
+`netlify/edge-functions/outing-meta.js` (registrat a `netlify.toml` per a `/blog-personal/*`) injecta `<title>`/`<meta>` (Open Graph + Twitter Card) a cada fitxa de sortida consultant Supabase en cada petició — així un enllaç compartit a WhatsApp/Facebook mostra sempre el títol i la foto reals, i Google pot indexar-ho, sense dependre d'un rebuild. **Confirmat funcionant en producció.** Necessita `SUPABASE_URL`/`SUPABASE_ANON_KEY` com a variables d'entorn de Netlify (separades de les `VITE_...`, encara que puguin tenir el mateix valor) i `SECRETS_SCAN_OMIT_KEYS` per evitar que l'escàner de secrets de Netlify bloquegi el build — veure `AGENTS.md`.
 
 ### Infraestructura
 - Taules Supabase: `outings`, `outing_photos` (migració 017)
 - `src/lib/outingsStorage.js` (CRUD, reutilitza `slugify`/`uploadBlogImage` de `blogStorage.js`)
 - Fotos al bucket `blog` existent (reutilitzat, sense prefix dedicat)
-- Component `src/components/outings/WikilocEmbed.jsx` — **pendent de verificar** el format exacte de l'iframe d'incrustació de Wikiloc (es fa servir `embedv2.do?id=`, no confirmat contra la pàgina d'ajuda oficial; sempre mostra també un enllaç "Veure a Wikiloc" com a alternativa)
+- Component `src/components/outings/WikilocEmbed.jsx` (`embedv2.do?id=`) — **confirmat funcionant** en producció amb la sortida de prova, tot i no haver-se pogut verificar contra la pàgina d'ajuda oficial de Wikiloc; sempre mostra també un enllaç "Veure a Wikiloc" com a alternativa
+- Netlify vinculat a GitHub (rama `main`) des d'aquest desplegament — abans era deploy manual via Netlify Drop, que no desplegava mai les Edge Functions

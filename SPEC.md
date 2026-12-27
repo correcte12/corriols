@@ -349,16 +349,18 @@ Veure `documentation/database.md`. Escriptura (BD i Storage) restringida a un ú
 Títol, slug, data, activitat (senderisme/passeig/btt), km, desnivell positiu, zona, `beyond_emporda` (secció "Més enllà de l'Empordà"), URL de Wikiloc, crònica (HTML via `ArticleEditor` reutilitzat), portada, galeria de fotos, estat (esborrany/publicada).
 
 ### Wikiloc embed
-`src/components/outings/WikilocEmbed.jsx` extreu l'ID numèric de la URL de Wikiloc i genera un iframe (`embedv2.do?id=`). **No s'ha pogut verificar** aquest format contra la pàgina d'ajuda oficial de Wikiloc (bloqueig 403 en provar de llegir-la); el component sempre mostra també un enllaç "Veure a Wikiloc" com a alternativa. Cal comprovar al navegador amb una sortida real i, si cal, substituir-ho pel codi exacte que dona Wikiloc a "Compartir → Insertar mapa".
+`src/components/outings/WikilocEmbed.jsx` extreu l'ID numèric de la URL de Wikiloc i genera un iframe (`embedv2.do?id=`). No es va poder verificar aquest format contra la pàgina d'ajuda oficial de Wikiloc (bloqueig 403 en provar de llegir-la), però **es va confirmar funcionant en producció** amb la sortida de prova (Ulldeter). El component sempre mostra també un enllaç "Veure a Wikiloc" com a alternativa per si algun dia deixa de funcionar.
 
 ### SEO i compartir (WhatsApp/Google)
-`netlify/edge-functions/outing-meta.js`, registrada a `netlify.toml` per a `/blog-personal/*`. En cada petició a una fitxa de sortida, consulta Supabase (clau anon) i injecta `<title>` i `<meta>` d'Open Graph/Twitter Card al HTML de resposta (abans que el SPA carregui el JS), així els bots de WhatsApp/Facebook/Google veuen el títol i la portada reals. Necessita les variables d'entorn de Netlify `SUPABASE_URL` i `SUPABASE_ANON_KEY` (diferents de les `VITE_...`, encara que puguin compartir valor).
+`netlify/edge-functions/outing-meta.js`, registrada a `netlify.toml` per a `/blog-personal/*`. En cada petició a una fitxa de sortida, consulta Supabase (clau anon) i injecta `<title>` i `<meta>` d'Open Graph/Twitter Card al HTML de resposta (abans que el SPA carregui el JS), així els bots de WhatsApp/Facebook/Google veuen el títol i la portada reals. **Confirmat funcionant en producció** (la targeta de WhatsApp es veu correcta). Necessita les variables d'entorn de Netlify `SUPABASE_URL` i `SUPABASE_ANON_KEY` (diferents de les `VITE_...`, encara que puguin compartir valor) — veure `AGENTS.md` per la llista completa de variables i el `SECRETS_SCAN_OMIT_KEYS` necessari.
+
+Com a part d'aquest desplegament es va descobrir que el lloc de Netlify no estava realment vinculat a GitHub (deploy manual via Netlify Drop, que mai desplega Edge Functions) — ara sí ho està (rama `main`).
 
 ### Seguretat de l'admin
 `AuthContext.isAdmin` (UID fix a `ADMIN_UID`) gateja `/admin/blog-personal` i `/admin/blog`. El registre públic des de `/login` segueix existint (no s'ha tocat), però ja no dona accés a escriure en cap dels dos blocs.
 
 ### Primera sortida (prova)
-"Refugi d'Ulldeter, Coll de la Marrana, Bastiments i baixada per Pas del Bou" — 22/10/2026, 6,87 km, 656 m+, zona "Més enllà de l'Empordà", Wikiloc: https://ca.wikiloc.com/rutes-senderisme/refugi-dulldeter-coll-de-la-marrana-bastiments-i-baixada-per-pas-del-bou-292494635. Pendent de donar d'alta des de `/admin/blog-personal` un cop desplegat (no hi ha accés MCP a la BD des d'aquesta sessió per inserir-la directament).
+"Refugi d'Ulldeter, Coll de la Marrana, Bastiments i baixada per Pas del Bou" — 22/10/2026, 6,87 km, 656 m+, zona "Més enllà de l'Empordà", Wikiloc: https://ca.wikiloc.com/rutes-senderisme/refugi-dulldeter-coll-de-la-marrana-bastiments-i-baixada-per-pas-del-bou-292494635. **Donada d'alta i publicada** des de `/admin/blog-personal`.
 
 ---
 
